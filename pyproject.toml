@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "indirect-injection-canary-probe"
+version = "0.1.0"
+description = "Injects and tracks cryptographic canary tokens across system prompts and untrusted tool-output boundaries to detect prompt-leakage and instruction-hijack failures"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+indirect-injection-canary-probe = "indirect_injection_canary_probe.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["indirect_injection_canary_probe*"]
